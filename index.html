@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Forge Fitness</title>
+    <meta name="description"
+        content="Track your workouts, log exercise name, reps, and weight in a clean gym app homepage." />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=Inter:wght@400;500;600;700;800&display=swap"
+        rel="stylesheet" />
+    <link rel="stylesheet" href="styles.css" />
+</head>
+
+<body>
+    <div class="page-shell">
+        <header class="topbar">
+            <div>
+                <p class="eyebrow">Forge Fitness</p>
+                <h1>Log stronger sessions in one place.</h1>
+                <p class="lede">
+                    Add the exercise name, reps, and weight for every set. Your training log stays readable,
+                    fast, and ready for the next session.
+                </p>
+            </div>
+            <div class="badge-panel">
+                <div>
+                    <span class="badge-label">Today</span>
+                    <strong id="sessionCount">0 workouts</strong>
+                </div>
+                <div>
+                    <span class="badge-label">Volume</span>
+                    <strong id="totalVolume">0 lb</strong>
+                </div>
+                <div>
+                    <span class="badge-label">Focus</span>
+                    <strong>Push / Pull / Legs</strong>
+                </div>
+            </div>
+        </header>
+
+        <main class="layout">
+            <section class="panel spotlight">
+                <div class="spotlight-copy">
+                    <p class="eyebrow">Quick log</p>
+                    <h2>Capture each set without losing momentum.</h2>
+                    <p>
+                        Enter the exercise name, how many reps you completed, and the weight you lifted.
+                        Every entry is saved locally so your home page becomes a living training journal.
+                    </p>
+                </div>
+
+                <form id="workoutForm" class="workout-form">
+                    <label>
+                        <span>Exercise name</span>
+                        <input id="exerciseName" name="exerciseName" type="text" placeholder="Barbell squat" required />
+                    </label>
+                    <label>
+                        <span>Reps</span>
+                        <input id="reps" name="reps" type="number" min="1" step="1" placeholder="8" required />
+                    </label>
+                    <label>
+                        <span>Weight</span>
+                        <input id="weight" name="weight" type="number" min="0" step="0.5" placeholder="185" required />
+                    </label>
+                    <button type="submit">Add workout</button>
+                </form>
+            </section>
+
+            <section class="panel log-panel">
+                <div class="section-header">
+                    <div>
+                        <p class="eyebrow">Workout log</p>
+                        <h2>Recent sessions</h2>
+                    </div>
+                    <button id="clearAll" class="ghost-button" type="button">Clear all</button>
+                </div>
+
+                <div id="emptyState" class="empty-state">
+                    <div class="empty-icon">+</div>
+                    <p>No workouts logged yet. Add your first set to start tracking progress.</p>
+                </div>
+
+                <div class="table-wrap">
+                    <table aria-label="Workout log">
+                        <thead>
+                            <tr>
+                                <th>Exercise</th>
+                                <th>Reps</th>
+                                <th>Weight</th>
+                                <th>Volume</th>
+                                <th>Time</th>
+                            </tr>
+                        </thead>
+                        <tbody id="workoutList"></tbody>
+                    </table>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
